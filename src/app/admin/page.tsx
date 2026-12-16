@@ -70,7 +70,7 @@ export default function AdminPage() {
       <AdminHeader email={session.user.email} onLogout={handleLogout} />
       <main className="container mx-auto max-w-4xl px-6 py-10">
         <p className="text-muted mb-10">
-          Consulte, ajoute ou supprime des compétences, expériences et projets. Ils s&apos;affichent sur la page d&apos;accueil.
+          Consulte, ajoute, modifie ou supprime des compétences, expériences et projets. Ils s&apos;affichent sur la page d&apos;accueil.
         </p>
         <div className="space-y-14">
           <AdminSkillForm
