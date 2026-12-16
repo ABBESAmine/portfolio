@@ -6,7 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TiltCard } from "@/components/TiltCard";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
 import { duration, gsapEase, revealFrom, sec, stagger } from "@/lib/motion";
-import { projectHref } from "@/lib/project-link";
+import { projectVisual } from "@/lib/visuals";
+import { ProjectBackdrop } from "@/components/CardVisuals";
+import { ProjectDialog } from "@/components/ProjectDialog";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,10 +20,54 @@ type ProjectItem = {
   featured: boolean;
 };
 
-/** Une carte n'est un lien que si le projet en a un vrai : pas de lien mort vers `#`. */
-function cardLinkProps(link: string | null) {
-  const href = projectHref(link);
-  return href ? { as: "a" as const, href } : { as: "div" as const };
+/**
+ * Le contenu d'une carte. Le titre est un bouton qui ouvre la fiche du
+ * projet ; son pseudo-élément couvre toute la carte, qui est donc cliquable
+ * partout sans qu'un <button> n'enveloppe titres et paragraphes. Le lien
+ * éventuel vers le site est dans la fiche : la carte n'est jamais un lien
+ * mort vers `#`.
+ */
+function CardBody({
+  project,
+  featured,
+  onOpen,
+}: {
+  project: ProjectItem;
+  featured: boolean;
+  onOpen: () => void;
+}) {
+  const visual = projectVisual(project.title);
+  return (
+    <>
+      {visual && <ProjectBackdrop visual={visual} />}
+      <h3
+        className={`font-display font-bold gradient-text ${featured ? "text-2xl md:text-3xl" : "text-xl"}`}
+      >
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-haspopup="dialog"
+          className={`text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-heading ${
+            featured ? "after:rounded-3xl" : "after:rounded-2xl"
+          }`}
+        >
+          {project.title}
+        </button>
+      </h3>
+      <p className="text-sm text-muted mt-1">{project.stack}</p>
+      <p
+        className={`text-muted mt-4 ${featured ? "line-clamp-[8]" : "text-sm leading-relaxed line-clamp-4"}`}
+      >
+        {project.description}
+      </p>
+      <span
+        aria-hidden
+        className="mt-auto pt-6 font-mono text-xs uppercase tracking-[0.25em] text-heading opacity-70 transition-opacity duration-fast ease-out-strong group-hover:opacity-100"
+      >
+        Voir le projet →
+      </span>
+    </>
+  );
 }
 
 export function Projects({ initialData = [] }: { initialData?: ProjectItem[] }) {
@@ -29,6 +75,7 @@ export function Projects({ initialData = [] }: { initialData?: ProjectItem[] }) 
   const titleRef = useRef<HTMLHeadingElement>(null);
   const cellsRef = useRef<(HTMLAnchorElement | HTMLDivElement | null)[]>([]);
   const [projects, setProjects] = useState<ProjectItem[]>(initialData);
+  const [opened, setOpened] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
     fetch("/api/projects")
@@ -125,14 +172,10 @@ export function Projects({ initialData = [] }: { initialData?: ProjectItem[] }) 
               ref={(el) => {
                 cellsRef.current[0] = el;
               }}
-              {...cardLinkProps(featured!.link)}
-              className="hover-glow hover-glow-heading md:row-span-2 block p-8 rounded-3xl bg-card bg-gradient-to-br from-heading/15 via-accent/10 to-primary/10 border border-border hover:border-heading/50 transition-[border-color] duration-fast ease-out-strong group min-h-[280px] md:min-h-0"
+              as="div"
+              className="hover-glow hover-glow-heading relative isolate overflow-hidden md:row-span-2 flex flex-col p-8 rounded-3xl bg-card bg-gradient-to-br from-heading/15 via-accent/10 to-primary/10 border border-border hover:border-heading/50 transition-[border-color] duration-fast ease-out-strong group min-h-[280px] md:min-h-0 cursor-pointer"
             >
-              <h3 className="font-display text-2xl md:text-3xl font-bold gradient-text">
-                {featured!.title}
-              </h3>
-              <p className="text-sm text-muted mt-1">{featured!.stack}</p>
-              <p className="text-muted mt-4">{featured!.description}</p>
+              <CardBody project={featured!} featured onOpen={() => setOpened(featured!)} />
             </TiltCard>
             {others.map((project, i) => (
               <TiltCard
@@ -140,21 +183,18 @@ export function Projects({ initialData = [] }: { initialData?: ProjectItem[] }) 
                 ref={(el) => {
                   cellsRef.current[i + 1] = el;
                 }}
-                {...cardLinkProps(project.link)}
-                className="hover-glow hover-glow-heading block p-6 md:p-7 rounded-2xl bg-card border border-border hover:border-heading/50 transition-[border-color] duration-fast ease-out-strong group min-h-[200px]"
+                as="div"
+                className="hover-glow hover-glow-heading relative isolate overflow-hidden flex flex-col p-6 md:p-7 rounded-2xl bg-card border border-border hover:border-heading/50 transition-[border-color] duration-fast ease-out-strong group min-h-[200px] cursor-pointer"
               >
-                <h3 className="font-display text-xl font-bold gradient-text">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-muted mt-1">{project.stack}</p>
-                <p className="text-muted mt-4 text-sm leading-relaxed">
-                  {project.description}
-                </p>
+                <CardBody project={project} featured={false} onOpen={() => setOpened(project)} />
               </TiltCard>
             ))}
           </div>
         )}
       </div>
+      {opened && (
+        <ProjectDialog key={opened.title} project={opened} onClose={() => setOpened(null)} />
+      )}
     </section>
   );
 }

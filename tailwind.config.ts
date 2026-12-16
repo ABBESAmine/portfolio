@@ -55,6 +55,19 @@ const config: Config = {
         "out-strong": "var(--ease-out)",
         "in-out-strong": "var(--ease-in-out)",
       },
+      // Apparition d'un panneau (fiche projet). En motion réduit, le fondu
+      // reste et le déplacement disparaît.
+      keyframes: {
+        "panel-in": {
+          from: { opacity: "0", transform: "translateY(12px) scale(0.98)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+      },
+      animation: {
+        "panel-in": "panel-in var(--duration-base) var(--ease-out) both",
+        "fade-in": "fade-in var(--duration-base) var(--ease-out) both",
+      },
     },
   },
   plugins: [

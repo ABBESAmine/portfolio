@@ -14,9 +14,10 @@ describe("Projects", () => {
   const html = renderToStaticMarkup(
     <Projects
       initialData={[
-        card("Navigation multi-bâtiments", "#", true),
+        card("Navigation multi-bâtiments à l'ESPCI", "#", true),
         card("Portfolio", null),
         card("Solaire chez soi", "https://solairechezsoi.fr/"),
+        card("Outil de suivi de projets pour un ingénieur aéronautique", null),
       ]}
     />
   );
@@ -26,13 +27,25 @@ describe("Projects", () => {
     expect(html).not.toMatch(/href=""/);
   });
 
-  it("garde le lien d'un projet qui en a un", () => {
-    expect(html).toContain('href="https://solairechezsoi.fr/"');
-    expect(html.match(/<a /g)).toHaveLength(1);
+  it("ouvre chaque projet dans une fiche plutôt que de quitter la page", () => {
+    expect(html).not.toContain("<a ");
+    expect(html.match(/aria-haspopup="dialog"/g)).toHaveLength(4);
   });
 
   it("affiche quand même les projets sans lien", () => {
     expect(html).toContain("Navigation multi-bâtiments");
     expect(html).toContain("Portfolio");
+  });
+
+  it("pose le visuel du projet en arrière-plan", () => {
+    expect(html).toContain("solaire-soleil.svg");
+    expect(html).toContain("/visuels/espci.png");
+  });
+
+  it("ne pose aucun visuel pour le client confidentiel", () => {
+    const solo = renderToStaticMarkup(
+      <Projects initialData={[card("Outil de suivi de projets pour un ingénieur aéronautique", null, true)]} />
+    );
+    expect(solo).not.toContain("/visuels/");
   });
 });

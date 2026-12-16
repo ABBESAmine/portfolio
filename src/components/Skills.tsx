@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
 import { duration, gsapEase, revealFrom, sec, stagger } from "@/lib/motion";
+import { skillIcon } from "@/lib/visuals";
+import { SkillGlyph } from "@/components/CardVisuals";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,14 +83,23 @@ export function Skills({ initialData = [] }: { initialData?: { name: string }[] 
           ref={gridRef}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4"
         >
-          {skills.map((name) => (
-            <span
-              key={name}
-              className="skill-badge shrink-0 px-4 py-3 rounded-xl bg-card border border-border text-foreground font-medium text-sm text-center hover:bg-card-hover hover:border-heading/40 hover:text-heading transition-[background-color,border-color,color] duration-fast ease-out-strong"
-            >
-              {name}
-            </span>
-          ))}
+          {skills.map((name) => {
+            const icon = skillIcon(name);
+            return (
+              <span
+                key={name}
+                className="skill-badge group relative overflow-hidden shrink-0 px-4 py-3 rounded-xl bg-card border border-border text-foreground font-medium text-sm text-center hover:bg-card-hover hover:border-heading/40 hover:text-heading transition-[background-color,border-color,color] duration-fast ease-out-strong"
+              >
+                {icon && (
+                  <SkillGlyph
+                    icon={icon}
+                    className="pointer-events-none absolute -bottom-2 -right-2 h-10 w-10 -rotate-12 text-heading opacity-[0.13] transition-opacity duration-fast ease-out-strong group-hover:opacity-30"
+                  />
+                )}
+                <span className="relative">{name}</span>
+              </span>
+            );
+          })}
         </div>
       </div>
     </section>
