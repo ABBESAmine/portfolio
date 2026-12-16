@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TiltCard } from "@/components/TiltCard";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
 import { duration, gsapEase, revealFrom, sec, stagger } from "@/lib/motion";
+import { projectHref } from "@/lib/project-link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,9 +14,15 @@ type ProjectItem = {
   title: string;
   stack: string;
   description: string;
-  link: string;
+  link: string | null;
   featured: boolean;
 };
+
+/** Une carte n'est un lien que si le projet en a un vrai : pas de lien mort vers `#`. */
+function cardLinkProps(link: string | null) {
+  const href = projectHref(link);
+  return href ? { as: "a" as const, href } : { as: "div" as const };
+}
 
 export function Projects({ initialData = [] }: { initialData?: ProjectItem[] }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -118,8 +125,7 @@ export function Projects({ initialData = [] }: { initialData?: ProjectItem[] }) 
               ref={(el) => {
                 cellsRef.current[0] = el;
               }}
-              href={featured!.link}
-              as="a"
+              {...cardLinkProps(featured!.link)}
               className="hover-glow hover-glow-heading md:row-span-2 block p-8 rounded-3xl bg-card bg-gradient-to-br from-heading/15 via-accent/10 to-primary/10 border border-border hover:border-heading/50 transition-[border-color] duration-fast ease-out-strong group min-h-[280px] md:min-h-0"
             >
               <h3 className="font-display text-2xl md:text-3xl font-bold gradient-text">
@@ -134,8 +140,7 @@ export function Projects({ initialData = [] }: { initialData?: ProjectItem[] }) 
                 ref={(el) => {
                   cellsRef.current[i + 1] = el;
                 }}
-                href={project.link}
-                as="a"
+                {...cardLinkProps(project.link)}
                 className="hover-glow hover-glow-heading block p-6 md:p-7 rounded-2xl bg-card border border-border hover:border-heading/50 transition-[border-color] duration-fast ease-out-strong group min-h-[200px]"
               >
                 <h3 className="font-display text-xl font-bold gradient-text">

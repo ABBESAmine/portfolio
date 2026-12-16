@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { errorMessage as messageOf, readApiError } from "@/lib/api-error";
 import type { SkillItem } from "@/app/admin/types";
 
 type AdminSkillFormProps = {
@@ -28,14 +29,13 @@ export function AdminSkillForm({ token, items, onRefresh }: AdminSkillFormProps)
         },
         body: JSON.stringify({ name: name.trim() }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error((data as { error?: string }).error ?? "Erreur");
+      if (!res.ok) throw new Error(await readApiError(res, "Erreur lors de l'ajout."));
       setStatus("success");
       setName("");
       onRefresh();
-    } catch (e) {
+    } catch (err) {
       setStatus("error");
-      setErrorMessage(e instanceof Error ? e.message : "Erreur lors de l'ajout.");
+      setErrorMessage(messageOf(err, "Erreur lors de l'ajout."));
     }
   }
 
@@ -46,10 +46,12 @@ export function AdminSkillForm({ token, items, onRefresh }: AdminSkillFormProps)
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await readApiError(res, "Erreur lors de la suppression."));
       onRefresh();
-    } catch {
-      setErrorMessage("Erreur lors de la suppression.");
+    } catch (err) {
+      // Sans le statut, le message de suppression n'était jamais affiché.
+      setStatus("error");
+      setErrorMessage(messageOf(err, "Erreur lors de la suppression."));
     } finally {
       setDeletingId(null);
     }
@@ -108,7 +110,7 @@ export function AdminSkillForm({ token, items, onRefresh }: AdminSkillFormProps)
       </form>
       {status === "success" && <p className="mt-2 text-sm text-green-600 dark:text-green-400">Compétence ajoutée.</p>}
       {status === "error" && (
-        <p className="mt-2 text-sm text-red-600 dark:text-red-400">{errorMessage || "Erreur lors de l'ajout."}</p>
+        <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{errorMessage || "Erreur lors de l'ajout."}</p>
       )}
     </section>
   );

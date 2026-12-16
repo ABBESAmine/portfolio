@@ -1,16 +1,13 @@
 import { NextResponse } from "next/server";
 import { getSupabasePublic } from "@/lib/supabase-server";
 import { getSupabaseUserClient, getUserFromToken } from "@/lib/supabase-auth";
+import { listContent } from "@/lib/content-queries";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const db = getSupabasePublic();
-    const { data, error } = await db
-      .from("skills")
-      .select("id, name, sort_order")
-      .order("sort_order", { ascending: true });
+    const { data, error } = await listContent(getSupabasePublic(), "skills");
     if (error) throw error;
     return NextResponse.json(data ?? []);
   } catch (err) {

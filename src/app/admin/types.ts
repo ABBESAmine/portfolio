@@ -16,6 +16,6 @@ export type ProjectItem = {
   title: string;
   stack: string;
   description: string;
-  link: string;
+  link: string | null;
   featured: boolean;
 };

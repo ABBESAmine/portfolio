@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { errorMessage as messageOf, readApiError } from "@/lib/api-error";
 import type { ExperienceItem } from "@/app/admin/types";
 
 type AdminExperienceFormProps = {
@@ -15,11 +16,13 @@ export function AdminExperienceForm({ token, items, onRefresh }: AdminExperience
   const [period, setPeriod] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
+    setErrorMessage("");
     try {
       const res = await fetch("/api/experiences", {
         method: "POST",
@@ -34,16 +37,16 @@ export function AdminExperienceForm({ token, items, onRefresh }: AdminExperience
           description: description.trim(),
         }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error((data as { error?: string }).error ?? "Erreur");
+      if (!res.ok) throw new Error(await readApiError(res, "Erreur lors de l'ajout."));
       setStatus("success");
       setRole("");
       setCompany("");
       setPeriod("");
       setDescription("");
       onRefresh();
-    } catch {
+    } catch (err) {
       setStatus("error");
+      setErrorMessage(messageOf(err, "Erreur lors de l'ajout."));
     }
   }
 
@@ -54,8 +57,11 @@ export function AdminExperienceForm({ token, items, onRefresh }: AdminExperience
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await readApiError(res, "Erreur lors de la suppression."));
       onRefresh();
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(messageOf(err, "Erreur lors de la suppression."));
     } finally {
       setDeletingId(null);
     }
@@ -151,7 +157,9 @@ export function AdminExperienceForm({ token, items, onRefresh }: AdminExperience
         </button>
       </form>
       {status === "success" && <p className="mt-2 text-sm text-green-600 dark:text-green-400">Expérience ajoutée.</p>}
-      {status === "error" && <p className="mt-2 text-sm text-red-600 dark:text-red-400">Erreur lors de l&apos;ajout.</p>}
+      {status === "error" && (
+        <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{errorMessage || "Erreur lors de l'ajout."}</p>
+      )}
     </section>
   );
 }

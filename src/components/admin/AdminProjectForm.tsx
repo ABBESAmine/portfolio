@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { errorMessage as messageOf, readApiError } from "@/lib/api-error";
 import type { ProjectItem } from "@/app/admin/types";
 
 type AdminProjectFormProps = {
@@ -16,11 +17,13 @@ export function AdminProjectForm({ token, items, onRefresh }: AdminProjectFormPr
   const [link, setLink] = useState("");
   const [featured, setFeatured] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
+    setErrorMessage("");
     try {
       const res = await fetch("/api/projects", {
         method: "POST",
@@ -32,12 +35,11 @@ export function AdminProjectForm({ token, items, onRefresh }: AdminProjectFormPr
           title: title.trim(),
           stack: stack.trim(),
           description: description.trim(),
-          link: link.trim() || "#",
+          link: link.trim(),
           featured,
         }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error((data as { error?: string }).error ?? "Erreur");
+      if (!res.ok) throw new Error(await readApiError(res, "Erreur lors de l'ajout."));
       setStatus("success");
       setTitle("");
       setStack("");
@@ -45,8 +47,9 @@ export function AdminProjectForm({ token, items, onRefresh }: AdminProjectFormPr
       setLink("");
       setFeatured(false);
       onRefresh();
-    } catch {
+    } catch (err) {
       setStatus("error");
+      setErrorMessage(messageOf(err, "Erreur lors de l'ajout."));
     }
   }
 
@@ -57,8 +60,11 @@ export function AdminProjectForm({ token, items, onRefresh }: AdminProjectFormPr
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(await readApiError(res, "Erreur lors de la suppression."));
       onRefresh();
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(messageOf(err, "Erreur lors de la suppression."));
     } finally {
       setDeletingId(null);
     }
@@ -163,7 +169,9 @@ export function AdminProjectForm({ token, items, onRefresh }: AdminProjectFormPr
         </button>
       </form>
       {status === "success" && <p className="mt-2 text-sm text-green-600 dark:text-green-400">Projet ajouté.</p>}
-      {status === "error" && <p className="mt-2 text-sm text-red-600 dark:text-red-400">Erreur lors de l&apos;ajout.</p>}
+      {status === "error" && (
+        <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{errorMessage || "Erreur lors de l'ajout."}</p>
+      )}
     </section>
   );
 }
