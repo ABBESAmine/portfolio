@@ -359,7 +359,7 @@ export function Hero() {
           ref={subtitleRef}
           className="mt-6 text-lg md:text-xl text-muted max-w-xl mx-auto"
         >
-          Applications web modernes — React, Next.js, Node.js
+          Freelance à Paris — applications web et mobiles, de l&apos;idée à la mise en production
         </p>
         <div ref={ctaRef} className="mt-10 flex flex-wrap gap-4 justify-center">
           <a

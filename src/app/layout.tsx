@@ -39,11 +39,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Développeur Full-Stack React — Amine Abbes | Paris",
+    default: "Développeur Full-Stack freelance — Amine Abbes | Paris",
     template: "%s | Amine Abbes",
   },
   description:
-    "Développeur Full-Stack en alternance à l'ESPCI Paris. Applications web React, Next.js et Node.js. 10+ projets livrés, du prototype au déploiement.",
+    "Développeur full-stack freelance à Paris : applications web et mobiles en React, Next.js, Node.js, Django et Flutter, de la conception à la mise en production.",
   authors: [{ name: "Amine Abbes", url: siteUrl }],
   creator: "Amine Abbes",
   publisher: "Amine Abbes",
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: siteUrl,
     siteName: "Portfolio Amine Abbes",
-    title: "Développeur Full-Stack React — Amine Abbes | Paris",
+    title: "Développeur Full-Stack freelance — Amine Abbes | Paris",
     description:
-      "Développeur Full-Stack en alternance à l'ESPCI Paris. Applications web React, Next.js et Node.js. 10+ projets livrés, du prototype au déploiement.",
+      "Développeur full-stack freelance à Paris : applications web et mobiles en React, Next.js, Node.js, Django et Flutter, de la conception à la mise en production.",
     images: [
       {
         url: "/og-image.png",
@@ -66,9 +66,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Développeur Full-Stack React — Amine Abbes | Paris",
+    title: "Développeur Full-Stack freelance — Amine Abbes | Paris",
     description:
-      "Développeur Full-Stack en alternance à l'ESPCI Paris. Applications web React, Next.js et Node.js. 10+ projets livrés.",
+      "Développeur full-stack freelance à Paris : applications web et mobiles, de la conception à la mise en production.",
     images: ["/og-image.png"],
   },
   robots: {

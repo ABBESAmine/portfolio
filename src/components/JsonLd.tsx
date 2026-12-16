@@ -25,7 +25,7 @@ const webSite = {
   name: "Portfolio Amine Abbes",
   url: siteUrl,
   description:
-    "Développeur Full-Stack en alternance à l'ESPCI Paris. Portfolio, projets et contact.",
+    "Développeur full-stack freelance à Paris. Portfolio, projets et contact.",
   inLanguage: "fr-FR",
   author: { "@id": `${siteUrl}/#person` },
 };
@@ -35,10 +35,10 @@ const person = {
   "@type": "Person",
   "@id": `${siteUrl}/#person`,
   name: "Amine Abbes",
-  jobTitle: "Développeur Full-Stack",
+  jobTitle: "Développeur Full-Stack freelance",
   url: siteUrl,
   description:
-    "Développeur Full-Stack en alternance à l'ESPCI Paris. Applications web React, Next.js et Node.js.",
+    "Développeur full-stack freelance à Paris : applications web et mobiles en React, Next.js, Node.js, Django et Flutter, de la conception à la mise en production.",
   image: {
     "@type": "ImageObject",
     url: `${siteUrl}/og-image.png`,
@@ -58,13 +58,13 @@ const person = {
     "GSAP",
     "Supabase",
     "TailwindCSS",
+    "Python",
+    "Django",
+    "Flutter",
+    "PostgreSQL",
+    "Firebase",
+    "Stripe",
   ],
-  worksFor: {
-    "@type": "Organization",
-    name: "ESPCI Paris",
-    url: "https://www.espci.psl.eu",
-    sameAs: "https://www.wikidata.org/wiki/Q273626",
-  },
 };
 
 export function JsonLd() {

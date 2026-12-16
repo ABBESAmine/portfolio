@@ -1,16 +1,16 @@
 # Amine Abbes — Développeur Full-Stack
 
-> Portfolio de Amine Abbes, développeur full-stack basé à Paris, spécialisé en React, Next.js, Node.js, TypeScript, Three.js et GSAP.
+> Portfolio de Amine Abbes, développeur full-stack basé à Paris, développeur full-stack freelance basé à Paris : applications web et mobiles en React, Next.js, Node.js, Django et Flutter.
 
-Amine Abbes est en alternance à l'ESPCI Paris (École Supérieure de Physique et de Chimie Industrielles de la Ville de Paris).
+Amine Abbes est développeur freelance depuis octobre 2026, après trois ans d'alternance (octobre 2023 – septembre 2026) à l'ESPCI Paris (École Supérieure de Physique et de Chimie Industrielles de la Ville de Paris). Il travaille avec La Source Jeune sur le site de dons et l'application mobile du Waqf et sur l'ERP Kebchi.
 
 ## Compétences
 
-React, Next.js, Node.js, TypeScript, JavaScript, HTML, CSS, TailwindCSS, Three.js, GSAP, Supabase
+React, Next.js, Node.js, TypeScript, JavaScript, HTML, CSS, TailwindCSS, Three.js, GSAP, Supabase, Python, Django, Flutter, Firebase, Stripe, PostgreSQL, MySQL, Astro, Linux
 
 ## Expérience
 
-3+ ans d'expérience en développement web full-stack. 10+ projets livrés, du prototype au déploiement en production.
+3+ ans d'expérience en développement full-stack. 10 projets réalisés, du prototype à la mise en production.
 
 ## Contact
 

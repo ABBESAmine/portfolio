@@ -71,8 +71,8 @@ export function About() {
 
   const stats = [
     { value: "3+", label: "Années d'expérience" },
-    { value: "10+", label: "Projets réalisés" },
-    { value: "100%", label: "Passion code" },
+    { value: "10", label: "Projets réalisés" },
+    { value: "Freelance", label: "Depuis octobre 2026" },
   ];
 
   return (
@@ -90,22 +90,22 @@ export function About() {
         </h2>
         <div ref={textRef} className="prose prose-invert max-w-none text-center">
           <p className="text-muted text-lg leading-relaxed">
-            Développeur full-stack basé à Paris, j&apos;effectue mon alternance à l&apos;ESPCI Paris
-            où je conçois et réalise des applications web performantes et agréables à utiliser.
-            De l&apos;idée au déploiement, j&apos;interviens sur toute la chaîne : interfaces
-            React et Next.js côté frontend, APIs Node.js côté backend, bases de données et
-            pipelines de déploiement continu.
+            Développeur full-stack freelance basé à Paris depuis octobre 2026, après trois ans
+            d&apos;alternance à l&apos;ESPCI Paris. Je conçois et livre des applications web et
+            mobiles de bout en bout : interfaces React et Next.js, back-ends Node.js et Django,
+            bases de données, paiement en ligne et mise en production.
           </p>
           <p className="text-muted mt-4 text-lg leading-relaxed">
-            Avec plus de 3 ans d&apos;expérience et 10 projets livrés, j&apos;attache une attention
-            particulière à la qualité du code, à l&apos;accessibilité et aux performances.
-            Ma stack principale s&apos;articule autour de React, Next.js, Node.js et TypeScript,
-            complétée par Supabase pour la gestion des données.
+            Aujourd&apos;hui, je travaille avec La Source Jeune sur l&apos;écosystème du Waqf : le
+            site de dons, l&apos;application mobile Flutter et l&apos;ERP Kebchi, du paiement Stripe
+            à la mesure d&apos;audience. J&apos;attache une attention particulière à la qualité du
+            code, à l&apos;accessibilité et aux performances.
           </p>
           <p className="text-muted mt-4 text-lg leading-relaxed">
-            Curieux des nouvelles technologies, j&apos;intègre volontiers du 3D avec Three.js
-            et des animations avec GSAP pour créer des interfaces mémorables et distinctives.
-            Disponible pour des collaborations freelance ou des opportunités post-alternance.
+            En dehors des missions, j&apos;auto-héberge mes propres outils, dont un serveur
+            d&apos;agents IA pilotés depuis Telegram, et j&apos;ajoute volontiers de la 3D avec
+            Three.js et du mouvement avec GSAP quand ils servent l&apos;interface. Disponible
+            pour de nouvelles missions freelance.
           </p>
         </div>
         <div
