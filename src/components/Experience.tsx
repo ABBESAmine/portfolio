@@ -105,15 +105,15 @@ export function Experience({ initialData = [] }: { initialData?: ExperienceItem[
                       <p className="text-heading font-medium mt-1">{exp.company}</p>
                     </div>
                     {/* Date en haut à droite, logos de l'entreprise juste dessous. */}
-                    <div className="flex flex-col items-start gap-2.5 pt-1 sm:items-end">
+                    <div className="flex flex-col items-start gap-3 pt-1 sm:items-end">
                       <span className="text-sm text-muted">{exp.period}</span>
                       {companyMarks(exp.company).length > 0 && (
                         <div
                           aria-hidden
-                          className="flex items-center gap-3 text-heading opacity-30 transition-opacity duration-fast ease-out-strong group-hover:opacity-50"
+                          className="flex items-center gap-4 text-heading opacity-30 transition-opacity duration-fast ease-out-strong group-hover:opacity-50"
                         >
                           {companyMarks(exp.company).map((mark) => (
-                            <MarkShape key={mark.src} mark={mark} className="h-7" />
+                            <MarkShape key={mark.src} mark={mark} className="h-12" />
                           ))}
                         </div>
                       )}

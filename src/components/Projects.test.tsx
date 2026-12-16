@@ -42,6 +42,16 @@ describe("Projects", () => {
     expect(html).toContain("/visuels/espci.png");
   });
 
+  it("agrandit le visuel de coin sur la carte en vedette", () => {
+    const featured = renderToStaticMarkup(
+      <Projects initialData={[card("Solaire chez soi", null, true), card("Solaire chez soi bis", null)]} />
+    );
+    const suns = featured.match(/<img[^>]*solaire-soleil\.svg[^>]*>/g) ?? [];
+    expect(suns).toHaveLength(2);
+    expect(suns[0]).toContain("h-80 w-80");
+    expect(suns[1]).toContain("h-44 w-44");
+  });
+
   it("ne pose aucun visuel pour le client confidentiel", () => {
     const solo = renderToStaticMarkup(
       <Projects initialData={[card("Outil de suivi de projets pour un ingénieur aéronautique", null, true)]} />

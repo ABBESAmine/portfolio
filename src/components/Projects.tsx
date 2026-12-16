@@ -39,7 +39,7 @@ function CardBody({
   const visual = projectVisual(project.title);
   return (
     <>
-      {visual && <ProjectBackdrop visual={visual} />}
+      {visual && <ProjectBackdrop visual={visual} large={featured} />}
       <h3
         className={`font-display font-bold gradient-text ${featured ? "text-2xl md:text-3xl" : "text-xl"}`}
       >

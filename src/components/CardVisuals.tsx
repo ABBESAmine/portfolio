@@ -53,8 +53,11 @@ export function ZelligeRosette({ className = "" }: { className?: string }) {
   );
 }
 
-/** Le visuel d'un projet, en filigrane dans sa carte. */
-export function ProjectBackdrop({ visual }: { visual: Visual }) {
+/**
+ * Le visuel d'un projet, en filigrane dans sa carte. `large` : la carte en
+ * vedette, deux fois plus haute, où le visuel de coin serait perdu à sa taille normale.
+ */
+export function ProjectBackdrop({ visual, large = false }: { visual: Visual; large?: boolean }) {
   switch (visual.kind) {
     case "picture":
       return visual.placement === "cover" ? (
@@ -64,6 +67,7 @@ export function ProjectBackdrop({ visual }: { visual: Visual }) {
           aria-hidden
           fill
           sizes="(min-width: 768px) 32rem, 100vw"
+          quality={85}
           className={`pointer-events-none -z-10 object-cover opacity-[0.16] group-hover:opacity-[0.26] ${FADE}`}
           style={{
             WebkitMaskImage: "linear-gradient(to top left, black 20%, transparent 85%)",
@@ -75,23 +79,29 @@ export function ProjectBackdrop({ visual }: { visual: Visual }) {
           src={visual.src}
           alt=""
           aria-hidden
-          width={176}
-          height={176}
+          width={large ? 320 : 176}
+          height={large ? 320 : 176}
           unoptimized
-          className={`pointer-events-none absolute -z-10 -bottom-6 -right-6 h-44 w-44 opacity-[0.22] group-hover:opacity-[0.34] ${FADE}`}
+          className={`pointer-events-none absolute -z-10 opacity-[0.22] group-hover:opacity-[0.34] ${FADE} ${
+            large ? "-bottom-10 -right-10 h-80 w-80" : "-bottom-6 -right-6 h-44 w-44"
+          }`}
         />
       );
     case "mark":
       return (
         <MarkShape
           mark={visual}
-          className={`pointer-events-none absolute -z-10 bottom-5 right-5 h-14 max-w-[45%] text-heading opacity-[0.12] group-hover:opacity-20 ${FADE}`}
+          className={`pointer-events-none absolute -z-10 bottom-5 right-5 text-heading opacity-[0.12] group-hover:opacity-20 ${FADE} ${
+            large ? "h-24 max-w-[55%]" : "h-14 max-w-[45%]"
+          }`}
         />
       );
     case "zellige":
       return (
         <ZelligeRosette
-          className={`pointer-events-none absolute -z-10 -bottom-14 -right-14 h-56 w-56 text-accent opacity-30 group-hover:opacity-50 ${FADE}`}
+          className={`pointer-events-none absolute -z-10 text-accent opacity-30 group-hover:opacity-50 ${FADE} ${
+            large ? "-bottom-20 -right-20 h-80 w-80" : "-bottom-14 -right-14 h-56 w-56"
+          }`}
         />
       );
   }
