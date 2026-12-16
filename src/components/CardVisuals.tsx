@@ -68,7 +68,9 @@ export function ProjectBackdrop({ visual, large = false }: { visual: Visual; lar
           fill
           sizes="(min-width: 768px) 32rem, 100vw"
           quality={85}
-          className={`pointer-events-none -z-10 object-cover opacity-[0.16] group-hover:opacity-[0.26] ${FADE}`}
+          className={`pointer-events-none -z-10 object-cover ${FADE} ${
+            visual.vivid ? "opacity-[0.3] group-hover:opacity-[0.42]" : "opacity-[0.16] group-hover:opacity-[0.26]"
+          }`}
           style={{
             WebkitMaskImage: "linear-gradient(to top left, black 20%, transparent 85%)",
             maskImage: "linear-gradient(to top left, black 20%, transparent 85%)",

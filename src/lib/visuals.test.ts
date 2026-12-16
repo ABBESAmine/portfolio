@@ -65,6 +65,11 @@ describe("projectVisual", () => {
     expect(src(projectVisual(title))).toBe(expected);
   });
 
+  it("estompe moins le backglass du flipper, sombre, que la maisonnée", () => {
+    expect(projectVisual("Flipper HETIC")).toMatchObject({ vivid: true });
+    expect(projectVisual("Jarvis")).not.toHaveProperty("vivid");
+  });
+
   it("ne met rien pour le projet du client confidentiel", () => {
     expect(projectVisual("Outil de suivi de projets pour un ingénieur aéronautique")).toBeNull();
   });

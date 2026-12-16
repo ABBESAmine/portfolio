@@ -9,11 +9,12 @@ import { Cable, MonitorSmartphone, Newspaper, Webhook } from "lucide-react";
  * - `mark` : un logo blanc sur transparent, posé en masque et teinté par le
  *   thème (aucune couleur de marque dans la charte du site).
  * - `picture` : une image en couleur (capture, illustration), estompée.
+ *   `vivid` : moins estompée, pour une image sombre qui disparaîtrait sinon.
  * - `zellige` : le motif du site lui-même, pour le projet Portfolio.
  */
 
 export type Mark = { kind: "mark"; src: string; label: string; ratio: number };
-export type Picture = { kind: "picture"; src: string; placement: "cover" | "corner" };
+export type Picture = { kind: "picture"; src: string; placement: "cover" | "corner"; vivid?: boolean };
 export type Zellige = { kind: "zellige" };
 export type Visual = Mark | Picture | Zellige;
 
@@ -44,7 +45,8 @@ export function companyMarks(company: string): Mark[] {
 export function projectVisual(title: string): Visual | null {
   const t = normalize(title);
   if (t.includes("solaire")) return { kind: "picture", src: "/visuels/solaire-soleil.svg", placement: "corner" };
-  if (t.includes("flipper")) return { kind: "picture", src: "/visuels/flipper-backglass.webp", placement: "cover" };
+  if (t.includes("flipper"))
+    return { kind: "picture", src: "/visuels/flipper-backglass.webp", placement: "cover", vivid: true };
   if (t.includes("jarvis") || t.includes("maisonnee")) {
     return { kind: "picture", src: "/visuels/maisonnee.webp", placement: "cover" };
   }
