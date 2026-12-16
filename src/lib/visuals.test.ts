@@ -53,7 +53,7 @@ describe("companyMarks", () => {
 describe("projectVisual", () => {
   it.each([
     ["Solaire chez soi — comparateur de kits solaires et de batteries", "/visuels/solaire-soleil.svg"],
-    ["Flipper HETIC — flipper physique connecté", "/visuels/flipper-backglass.webp"],
+    ["Flipper HETIC — flipper physique connecté", "/visuels/flipper-plateau.webp"],
     ["Jarvis — serveur d'agents IA auto-hébergé", "/visuels/maisonnee.webp"],
     ["Kebchi — contrôle de la mesure d'audience", "/visuels/kebchi.png"],
     ["Le Waqf — site web de dons", "/visuels/lewaqf.png"],
@@ -65,7 +65,7 @@ describe("projectVisual", () => {
     expect(src(projectVisual(title))).toBe(expected);
   });
 
-  it("estompe moins le backglass du flipper, sombre, que la maisonnée", () => {
+  it("estompe moins le plateau du flipper, sombre, que la maisonnée", () => {
     expect(projectVisual("Flipper HETIC")).toMatchObject({ vivid: true });
     expect(projectVisual("Jarvis")).not.toHaveProperty("vivid");
   });

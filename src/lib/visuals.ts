@@ -46,7 +46,7 @@ export function projectVisual(title: string): Visual | null {
   const t = normalize(title);
   if (t.includes("solaire")) return { kind: "picture", src: "/visuels/solaire-soleil.svg", placement: "corner" };
   if (t.includes("flipper"))
-    return { kind: "picture", src: "/visuels/flipper-backglass.webp", placement: "cover", vivid: true };
+    return { kind: "picture", src: "/visuels/flipper-plateau.webp", placement: "cover", vivid: true };
   if (t.includes("jarvis") || t.includes("maisonnee")) {
     return { kind: "picture", src: "/visuels/maisonnee.webp", placement: "cover" };
   }

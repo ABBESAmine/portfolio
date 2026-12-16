@@ -39,7 +39,9 @@ function Banner({ visual }: { visual: Visual }) {
   switch (visual.kind) {
     case "picture":
       return visual.placement === "cover" ? (
-        <Image src={visual.src} alt="" aria-hidden fill sizes="40rem" className="object-cover" />
+        // Fichier d'origine, sans recompression : ici l'image est en pleine
+        // opacité, et le pixel art de la maisonnée bave une fois réduit en q75.
+        <Image src={visual.src} alt="" aria-hidden fill unoptimized className="object-cover" />
       ) : (
         <Image
           src={visual.src}
@@ -107,7 +109,12 @@ export function ProjectDialog({ project, onClose }: { project: DialogProject; on
     >
       <div className="motion-safe:animate-panel-in motion-reduce:animate-fade-in">
         {visual && (
-          <div className="relative h-44 overflow-hidden bg-section-alt md:h-56">
+          <div
+            className={`relative overflow-hidden bg-section-alt ${
+              // Une image de couverture garde son format (≈ 2,15:1) au lieu d'être rognée.
+              visual.kind === "picture" && visual.placement === "cover" ? "aspect-[43/20]" : "h-44 md:h-56"
+            }`}
+          >
             <Banner visual={visual} />
           </div>
         )}

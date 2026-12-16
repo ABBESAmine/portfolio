@@ -32,6 +32,18 @@ describe("ProjectDialog", () => {
     expect(render(null)).toContain("Ligne 2 avec un texte complet, non tronqué.");
   });
 
+  it.each([
+    ["Jarvis — serveur d'agents IA auto-hébergé", "/visuels/maisonnee.webp"],
+    ["Flipper HETIC — flipper physique connecté", "/visuels/flipper-plateau.webp"],
+  ])("montre l'image de %s en pleine résolution, sans la rogner", (title, file) => {
+    const html = render(null, title);
+    const img = html.match(/<img[^>]*>/)?.[0] ?? "";
+    // Le fichier d'origine, pas une version /_next/image réduite et recompressée.
+    expect(img).toContain(`src="${file}"`);
+    expect(img).not.toContain("/_next/image");
+    expect(html).toContain("aspect-[43/20]");
+  });
+
   it("est un dialogue nommé par le titre du projet", () => {
     const html = render(null);
     expect(html).toMatch(/<dialog[^>]*aria-labelledby="project-dialog-title"/);
